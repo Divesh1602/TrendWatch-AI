@@ -49,7 +49,9 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 # How often the background scheduler pulls fresh articles (minutes)
 FETCH_INTERVAL_MINUTES = int(os.getenv("TW_FETCH_INTERVAL", "30"))
 
-# Email delivery (optional — Slack webhooks work without any of this)
+# Email delivery (optional). Brevo's HTTPS API is preferred when a key is set —
+# Render's free tier blocks outbound SMTP ports, so plain SMTP only works locally.
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
 SMTP_HOST = os.getenv("SMTP_HOST", "")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "")

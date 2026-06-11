@@ -66,7 +66,7 @@ API docs: http://localhost:8000/docs — the Vite dev server proxies `/api` to t
 | `GET /api/stack-report?topics=react,rust` | AI health report card for your stack |
 | `GET /api/compare?a=react&b=svelte` | Head-to-head stats + AI verdict |
 | `GET/POST/DELETE /api/custom-topics` | Track your own keywords (with 14-day backfill) |
-| `GET/POST/DELETE /api/subscriptions` + `POST /{id}/send` | Daily digest by email (needs SMTP config) |
+| `GET/POST/DELETE /api/subscriptions` + `POST /{id}/send` | Daily digest by email (needs `BREVO_API_KEY`, or SMTP config for local dev) |
 | `GET /api/research?q=...` | Live web research briefing on any query |
 | `GET /api/topics` | All trackable topics |
 
@@ -82,6 +82,8 @@ Set these in the environment or in `backend/.env` (see `.env.example`):
 | `TW_DATABASE_URL` | `sqlite:///backend/trendwatch.db` | Database |
 | `TW_HOST` / `TW_PORT` | `0.0.0.0` / `8000` | Server bind address |
 | `TW_RELOAD` | `false` | Auto-reload on code changes (dev only) |
+| `BREVO_API_KEY` | _(empty)_ | Email via Brevo's HTTPS API (free 300/day) — required on Render, whose free tier blocks outbound SMTP |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` / `SMTP_FROM` | _(empty)_ | Plain SMTP email — local dev fallback when no Brevo key is set. `SMTP_FROM` is also the Brevo sender address |
 
 ## Production deployment (100% free tools)
 

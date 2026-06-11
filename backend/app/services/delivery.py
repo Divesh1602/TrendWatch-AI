@@ -6,17 +6,34 @@ import smtplib
 from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText
 
+import httpx
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..config import SMTP_FROM, SMTP_HOST, SMTP_PASSWORD, SMTP_PORT, SMTP_USER
+from ..config import BREVO_API_KEY, SMTP_FROM, SMTP_HOST, SMTP_PASSWORD, SMTP_PORT, SMTP_USER
 from ..models import Subscription
 
 logger = logging.getLogger("trendwatch.delivery")
 
+BREVO_SEND_URL = "https://api.brevo.com/v3/smtp/email"
+
 
 def email_configured() -> bool:
-    return bool(SMTP_HOST)
+    return bool(BREVO_API_KEY or SMTP_HOST)
+
+
+async def _send_email_brevo(to: str, subject: str, body: str) -> None:
+    payload = {
+        "sender": {"name": "TrendWatch AI", "email": SMTP_FROM},
+        "to": [{"email": to}],
+        "subject": subject,
+        "textContent": body,
+    }
+    async with httpx.AsyncClient(timeout=20) as client:
+        resp = await client.post(BREVO_SEND_URL, json=payload, headers={"api-key": BREVO_API_KEY})
+    if resp.status_code >= 400:
+        detail = resp.json().get("message", resp.text) if resp.text else resp.reason_phrase
+        raise RuntimeError(f"Brevo API error {resp.status_code}: {detail}")
 
 
 def _send_email_sync(to: str, subject: str, body: str) -> None:
@@ -34,10 +51,13 @@ def _send_email_sync(to: str, subject: str, body: str) -> None:
 async def deliver_to(sub: Subscription, digest_md: str) -> None:
     """Send one digest to one subscription. Raises on failure."""
     if not email_configured():
-        raise RuntimeError("email delivery is not configured (SMTP_HOST is empty)")
+        raise RuntimeError("email delivery is not configured (set BREVO_API_KEY or SMTP_HOST)")
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     title = f"📡 TrendWatch AI — Daily Digest, {today}"
-    await asyncio.to_thread(_send_email_sync, sub.target, title, digest_md)
+    if BREVO_API_KEY:
+        await _send_email_brevo(sub.target, title, digest_md)
+    else:
+        await asyncio.to_thread(_send_email_sync, sub.target, title, digest_md)
 
 
 async def deliver_due(db: Session, get_digest) -> int:
