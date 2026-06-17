@@ -1,5 +1,6 @@
-// Minimal markdown rendering: headings, bold, links, bullets
-export function renderMarkdown(md) {
+// Minimal markdown rendering for AI-written content: headings, bold, links,
+// bullets. Output is escaped first, so it's safe to inject.
+export function renderMarkdown(md = '') {
   const esc = md.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const html = esc
     .replace(/^### (.*)$/gm, '<h4>$1</h4>')

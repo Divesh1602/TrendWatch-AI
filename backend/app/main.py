@@ -25,7 +25,7 @@ from .services.aggregator import run_aggregation
 from .services.chat import chat_about
 from .services.compare import compare_topics
 from .services.delivery import deliver_due, deliver_to, email_configured
-from .services.headlines import topic_headlines
+from .services.headlines import cached_headlines, headlines_stale, topic_headlines
 from .services.insights import topic_insight
 from .services.research import research as run_research
 from .services.stack_report import stack_report
@@ -61,6 +61,27 @@ async def _refresh() -> dict:
             db.close()
 
 
+_warming_headlines = False
+
+
+async def _warm_headlines(topics: list[str]) -> None:
+    """Regenerate the headline cache off the request path (calls the LLM)."""
+    global _warming_headlines
+    if _warming_headlines:
+        return
+    _warming_headlines = True
+    try:
+        db = SessionLocal()
+        try:
+            await topic_headlines(db, topics)
+        finally:
+            db.close()
+    except Exception as exc:
+        logger.warning("headline warm failed: %s", exc)
+    finally:
+        _warming_headlines = False
+
+
 async def _get_or_create_digest(db: Session, period: str, force: bool = False) -> Digest:
     """Return a recent cached digest or generate a fresh one."""
     max_age = timedelta(hours=6) if period == "daily" else timedelta(hours=24)
@@ -89,6 +110,14 @@ async def _scheduler():
         try:
             stats = await _refresh()
             logger.info("scheduled refresh: %s", stats)
+            # Warm the headline cache in the background so /trends serves instantly.
+            db = SessionLocal()
+            try:
+                top = [t["topic"] for t in compute_trends(db)[:12]]
+            finally:
+                db.close()
+            if top:
+                await _warm_headlines(top)
         except Exception as exc:
             logger.error("scheduled refresh failed: %s", exc)
         try:
@@ -294,10 +323,14 @@ async def trends(
     db: Session = Depends(get_db),
 ):
     data = compute_trends(db, window_hours=window_hours)
-    # Specific "what's happening" headline for the topics the UI shows
-    headlines = await topic_headlines(db, [t["topic"] for t in data[:12]])
+    # Headlines come from cache only — instant. If they're stale, regenerate in
+    # the background so a later request gets them; never block this response.
+    top = [t["topic"] for t in data[:12]]
+    headlines = cached_headlines(top)
     for t in data:
         t["headline"] = headlines.get(t["topic"], "")
+    if headlines_stale(top):
+        asyncio.create_task(_warm_headlines(top))
     return data
 
 

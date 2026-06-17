@@ -65,8 +65,21 @@ async def _generate_headlines(titles_by_topic: dict[str, list[str]]) -> dict[str
     }
 
 
+def cached_headlines(topics: list[str]) -> dict[str, str]:
+    """Whatever headlines are already cached — instant, never calls the LLM.
+    Used on the request hot path so opening the app never waits on Groq."""
+    return {t: _cache[t][1] for t in topics if _cache.get(t, (0, ""))[1]}
+
+
+def headlines_stale(topics: list[str]) -> bool:
+    """True if any topic is missing or past its TTL and should be regenerated."""
+    now = time.time()
+    return any(t not in _cache or now - _cache[t][0] > CACHE_TTL_SECONDS for t in topics)
+
+
 async def topic_headlines(db: Session, topics: list[str]) -> dict[str, str]:
-    """Headline per topic, generated in one LLM batch and cached for 2h."""
+    """Headline per topic, generated in one LLM batch and cached for 2h.
+    This is the slow path (may call the LLM) — run it in the background."""
     now = time.time()
     missing = [t for t in topics if t not in _cache or now - _cache[t][0] > CACHE_TTL_SECONDS]
 
