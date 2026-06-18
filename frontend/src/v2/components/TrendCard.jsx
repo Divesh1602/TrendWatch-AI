@@ -21,13 +21,13 @@ export default function TrendCard({ trend, onOpen }) {
         <div className="absolute right-3 top-3">
           <StatusPill rising={meta.rising} label={meta.short} />
         </div>
-        <h3 className="absolute bottom-3 left-4 font-display text-2xl font-semibold tracking-tight text-white drop-shadow-lg">
+        <h3 className="absolute bottom-3 left-4 font-serif text-2xl font-bold tracking-tight text-white drop-shadow-lg">
           {displayName(trend.topic)}
         </h3>
       </div>
 
       <div className="flex items-center justify-between p-5">
-        <span className="text-sm text-muted">{sentimentLabel(trend.sentiment)} sentiment</span>
+        <span className="font-serif text-sm italic text-muted">{sentimentLabel(trend.sentiment)} sentiment</span>
         <span className="flex items-center gap-1 text-sm text-muted transition-colors group-hover:text-ink">
           View analysis <ArrowUpRight className="size-3.5" />
         </span>

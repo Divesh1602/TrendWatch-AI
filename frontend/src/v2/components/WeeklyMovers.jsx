@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { TrendingDown, TrendingUp } from 'lucide-react'
 import { api } from '../../api'
 import { displayName } from '../lib/format'
-import { SectionHeader } from './primitives'
+import { SectionBar } from './primitives'
 
 // This week vs. last week, from the 7-day trend window.
 function badge(t) {
@@ -25,12 +25,12 @@ function sentence(t) {
 
 function Lane({ title, icon: Icon, items, onSelect, emptyText }) {
   return (
-    <div className="rounded-card border border-hairline bg-surface p-6">
-      <div className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+    <div>
+      <div className="mb-3 flex items-center gap-2 border-b border-ink pb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
         <Icon className="size-3.5" /> {title}
       </div>
       {items.length === 0 ? (
-        <p className="text-sm text-faint">{emptyText}</p>
+        <p className="font-serif text-sm italic text-faint">{emptyText}</p>
       ) : (
         <ul className="flex flex-col">
           {items.map((t) => {
@@ -38,13 +38,13 @@ function Lane({ title, icon: Icon, items, onSelect, emptyText }) {
             return (
               <li key={t.topic} className="border-t border-hairline first:border-t-0">
                 <button onClick={() => onSelect?.(t.topic)} className="group w-full py-3 text-left">
-                  <span className="flex items-center justify-between gap-3">
-                    <span className="font-medium text-ink transition-colors group-hover:text-accent">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-serif text-lg font-semibold text-ink transition-colors group-hover:text-accent">
                       {displayName(t.topic)}
                     </span>
                     <span className={`tnum text-sm ${b.rising ? 'text-accent' : 'text-muted'}`}>{b.text}</span>
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted">{sentence(t)}</span>
+                  <span className="news-body mt-0.5 block text-xs text-muted">{sentence(t)}</span>
                 </button>
               </li>
             )
@@ -71,9 +71,9 @@ export default function WeeklyMovers({ onSelect }) {
 
   return (
     <section>
-      <SectionHeader eyebrow="This week vs. last week" title="Weekly movers" />
+      <SectionBar>Weekly Movers — This Week vs. Last</SectionBar>
       {coldStart && (
-        <p className="mb-5 rounded-control border border-hairline bg-surface-2 px-4 py-3 text-sm text-muted">
+        <p className="news-body mb-5 border-l-2 border-hairline-strong bg-surface-2 px-4 py-3 text-sm text-muted">
           Collection started under two weeks ago, so there's no “last week” to compare against yet —
           everything reads as new until two full weeks of data exist.
         </p>

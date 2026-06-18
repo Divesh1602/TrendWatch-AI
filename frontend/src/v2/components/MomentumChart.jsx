@@ -37,15 +37,15 @@ export default function MomentumChart({ history = [], height = 280, rising = tru
       </div>
     )
   }
-  const stroke = rising ? '#a78bfa' : '#94a3b8'
+  const stroke = rising ? '#0891b2' : '#94a3b8'
 
   return (
     <ResponsiveContainer width="100%" height={height}>
       <AreaChart data={history} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
         <defs>
           <linearGradient id="momentumFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={rising ? '#8b5cf6' : '#64748b'} stopOpacity="0.35" />
-            <stop offset="100%" stopColor={rising ? '#8b5cf6' : '#64748b'} stopOpacity="0" />
+            <stop offset="0%" stopColor={rising ? '#06b6d4' : '#94a3b8'} stopOpacity="0.30" />
+            <stop offset="100%" stopColor={rising ? '#06b6d4' : '#94a3b8'} stopOpacity="0" />
           </linearGradient>
         </defs>
         <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />

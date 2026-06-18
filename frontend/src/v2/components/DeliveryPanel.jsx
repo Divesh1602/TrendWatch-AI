@@ -57,8 +57,8 @@ export default function DeliveryPanel() {
   return (
     <Card className="p-7">
       <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Daily delivery</div>
-      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Email digests</h3>
-      <p className="mt-2 text-sm text-muted">Get each day's briefing sent to your inbox automatically.</p>
+      <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink">Email digests</h3>
+      <p className="mt-2 font-serif text-sm italic text-muted">Get each day's briefing sent to your inbox automatically.</p>
 
       <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={add}>
         <input

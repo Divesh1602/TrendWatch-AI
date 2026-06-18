@@ -62,7 +62,7 @@ export default function ResearchModal({ onClose, trends = [] }) {
         <button
           type="submit"
           disabled={loading || query.trim().length < 2}
-          className="bg-grad shrink-0 rounded-lg px-4 py-1.5 text-sm font-medium text-white disabled:opacity-40"
+          className="bg-grad shrink-0 rounded-lg px-4 py-1.5 text-sm font-medium text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors hover:bg-grad-strong"
         >
           {loading ? 'Working…' : 'Research'}
         </button>

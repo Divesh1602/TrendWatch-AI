@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react'
 import { relativeTime } from '../lib/format'
-import { Card, SectionHeader } from './primitives'
+import { Card } from './primitives'
 import Modal from './Modal'
 import ChatBox from './ChatBox'
 import TopicImage from './TopicImage'
@@ -51,12 +51,12 @@ function FeaturedLaunch({ d, onChat }) {
           href={d.url}
           target="_blank"
           rel="noreferrer"
-          className="font-display text-3xl font-semibold leading-tight tracking-tight text-ink transition-colors hover:text-accent"
+          className="font-serif text-4xl font-bold leading-tight tracking-tight text-ink transition-colors hover:text-accent"
         >
           {d.name}
           <ArrowUpRight className="ml-1 inline size-5 opacity-50" />
         </a>
-        {d.description && <p className="text-base italic text-muted">“{d.description}”</p>}
+        {d.description && <p className="news-body text-base italic text-muted">“{d.description}”</p>}
         {d.summary && <p className="line-clamp-4 text-sm leading-relaxed text-muted">{d.summary}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-4">
           <button
@@ -82,7 +82,7 @@ function LaunchCard({ d, onChat }) {
         <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/85 backdrop-blur">
           {CATEGORY_LABEL[d.category] || 'New'}
         </span>
-        <h3 className="absolute bottom-3 left-4 right-4 truncate font-display text-xl font-semibold tracking-tight text-white drop-shadow-lg">
+        <h3 className="absolute bottom-3 left-4 right-4 truncate font-serif text-2xl font-bold tracking-tight text-white drop-shadow-lg">
           {d.name}
           <ArrowUpRight className="ml-1 inline size-4 opacity-0 transition-opacity group-hover:opacity-100" />
         </h3>
@@ -115,10 +115,8 @@ export default function Launches({ discoveries = [] }) {
 
   return (
     <section>
-      <SectionHeader eyebrow="Fresh off the press" title="New launches" />
-      <p className="-mt-3 mb-6 max-w-2xl text-sm leading-relaxed text-muted">
-        Brand-new tools, apps and AI models spotted being introduced in the last two weeks. Open one
-        to read the announcement, or ask the AI about it.
+      <p className="news-body mb-6 max-w-2xl text-sm text-muted">
+        Open a launch to read the announcement, or ask the AI desk about it.
       </p>
 
       {present.length > 1 && (

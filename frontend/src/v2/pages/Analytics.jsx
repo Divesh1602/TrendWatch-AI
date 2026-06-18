@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { api } from '../../api'
 import { displayName, growthPct, sentimentLabel, statusMeta } from '../lib/format'
-import { Card, SectionHeader, StatNumber } from '../components/primitives'
+import { Card, PageMasthead, StatNumber } from '../components/primitives'
 import MomentumChart from '../components/MomentumChart'
 import CompareBox from '../components/CompareBox'
 import WeeklyMovers from '../components/WeeklyMovers'
@@ -26,7 +26,7 @@ function FieldOverview({ trends }) {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Momentum overview</div>
-          <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">
+          <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink">
             {displayName(current.topic)} · last 14 days
           </h3>
         </div>
@@ -65,7 +65,11 @@ export default function Analytics() {
   return (
     <div className="v2-rise flex flex-col gap-16">
       <section className="flex flex-col gap-7">
-        <SectionHeader eyebrow="Deep analysis" title="Analytics" />
+        <PageMasthead
+          kicker="Section — The Numbers"
+          title="Analytics"
+          dek="Momentum, growth and mood read off the raw signal — fourteen days at a glance."
+        />
         <FieldOverview trends={trends} />
       </section>
 

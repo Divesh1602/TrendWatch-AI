@@ -17,6 +17,41 @@ export function Card({ as: Tag = 'div', className = '', interactive = false, ...
   )
 }
 
+// ── Newspaper furniture ──────────────────────────────────────────
+const todayLine = () =>
+  new Date().toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  })
+
+// A section front: a folio line, a didone section title, and a bold rule —
+// the same broadsheet language as the front page, scaled for inner tabs.
+export function PageMasthead({ kicker, title, dek }) {
+  return (
+    <header className="v2-rise">
+      <div className="flex items-center justify-between border-b border-hairline pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+        <span>{kicker}</span>
+        <span className="hidden sm:block">{todayLine()}</span>
+      </div>
+      <h1 className="mt-4 font-masthead text-5xl font-black tracking-[-0.02em] text-ink sm:text-6xl">
+        {title}
+      </h1>
+      {dek && <p className="mt-2 font-serif text-base italic text-muted">{dek}</p>}
+      <div className="mt-4 border-t-2 border-ink" />
+    </header>
+  )
+}
+
+// A newspaper section bar: a bold top rule with a small-caps label.
+export function SectionBar({ children, className = '' }) {
+  return (
+    <div className={`mb-5 border-t-2 border-ink pt-2 ${className}`}>
+      <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
+        {children}
+      </h2>
+    </div>
+  )
+}
+
 // Eyebrow + title + optional action, with generous spacing above each section.
 export function SectionHeader({ eyebrow, title, action, className = '' }) {
   return (

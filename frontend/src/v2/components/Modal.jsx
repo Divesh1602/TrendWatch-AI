@@ -25,14 +25,14 @@ export default function Modal({ eyebrow, title, badge, onClose, children, footer
         className={`v2-rise relative my-auto w-full cursor-auto ${width} rounded-card border border-hairline-strong bg-surface shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-hairline p-6">
+        <div className="flex items-start justify-between gap-4 border-b-2 border-ink p-6">
           <div className="min-w-0">
             {eyebrow && (
               <div className="mb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
                 {eyebrow}
               </div>
             )}
-            <h2 className="truncate font-display text-2xl font-semibold tracking-tight text-ink">
+            <h2 className="truncate font-serif text-3xl font-bold tracking-tight text-ink">
               {title}
             </h2>
           </div>
@@ -41,7 +41,7 @@ export default function Modal({ eyebrow, title, badge, onClose, children, footer
             <button
               onClick={onClose}
               title="Close (Esc)"
-              className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+              className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink cursor-pointer"
             >
               <X className="size-5" />
             </button>

@@ -73,7 +73,7 @@ export default function StackTracker({ tracked, onChange }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Your tech stack</div>
-          <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Tracked technologies</h3>
+          <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink">Tracked technologies</h3>
         </div>
         {perm === 'default' && (
           <button

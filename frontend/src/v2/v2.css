@@ -1,41 +1,45 @@
 @import 'tailwindcss';
 
 /* ──────────────────────────────────────────────────────────────
-   TrendWatch — "The Instrument"
-   A technology-intelligence terminal. Deep slate field, one violet
-   signature gradient per screen, data set in tabular mono.
-   Tokens are declared CSS-first so they generate real utilities
-   (bg-canvas, text-muted, font-display, …).
+   TrendWatch — "The Instrument" (Signal on Paper)
+   A technology-intelligence terminal. Warm bone/paper field, one
+   emerald→cyan→lime signature gradient per screen, data set in
+   tabular mono. Tokens are declared CSS-first so they generate real
+   utilities (bg-canvas, text-muted, font-display, …).
    ────────────────────────────────────────────────────────────── */
 @theme {
-  /* surfaces */
-  --color-canvas: #0b1020;
-  --color-surface: #111827;
-  --color-surface-2: #161f33;
-  --color-atmosphere: #1a103d;
-  --color-hairline: rgba(148, 163, 184, 0.12);
-  --color-hairline-strong: rgba(148, 163, 184, 0.22);
+  /* surfaces — light field, ink on paper */
+  --color-canvas: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef1ee;
+  --color-atmosphere: #ecf6f3;
+  --color-hairline: rgba(15, 23, 42, 0.10);
+  --color-hairline-strong: rgba(15, 23, 42, 0.18);
 
   /* text */
-  --color-ink: #e8ecf4;
-  --color-muted: #94a3b8;
-  --color-faint: #5b6678;
+  --color-ink: #14181c;
+  --color-muted: #51606a;
+  --color-faint: #8a96a0;
 
-  /* signature accent — the one gradient, used sparingly */
-  --color-accent: #8b5cf6;
-  --color-accent-from: #6d5df6;
-  --color-accent-via: #8b5cf6;
-  --color-accent-to: #d946ef;
+  /* signature accent — the one gradient, used sparingly.
+     Deepened emerald→cyan→lime so it carries on white. */
+  --color-accent: #0891b2;
+  --color-accent-from: #059669;
+  --color-accent-via: #06b6d4;
+  --color-accent-to: #65a30d;
 
   /* data semantics: direction by gradient vs. flat slate, not red/green */
-  --color-up: #8b5cf6;
-  --color-down: #64748b;
-  --color-caution: #f59e0b;
+  --color-up: #059669;
+  --color-down: #94a3b8;
+  --color-caution: #d97706;
 
   /* type roles */
   --font-display: 'Geist', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  /* front-page serifs: a didone masthead, a transitional serif for headlines/body */
+  --font-masthead: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   /* rhythm */
   --radius-card: 20px;
@@ -55,8 +59,8 @@
 }
 
 .v2-root ::selection {
-  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
-  color: #fff;
+  background: color-mix(in oklab, var(--color-accent) 28%, transparent);
+  color: var(--color-ink);
 }
 
 /* Anything actionable shows a pointer; disabled controls show not-allowed. */
@@ -103,11 +107,11 @@
   );
 }
 
-/* Hero atmosphere: a single deep violet wash, not glass-on-everything. */
+/* Hero atmosphere: a single soft signal wash, not glass-on-everything. */
 .hero-atmosphere {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(109, 93, 246, 0.18), transparent 55%),
-    radial-gradient(120% 140% at 100% 0%, rgba(217, 70, 239, 0.12), transparent 50%),
+    radial-gradient(120% 140% at 0% 0%, rgba(5, 150, 105, 0.14), transparent 55%),
+    radial-gradient(120% 140% at 100% 0%, rgba(101, 163, 13, 0.12), transparent 50%),
     var(--color-atmosphere);
 }
 
@@ -119,8 +123,31 @@
 .prose-tw li { position: relative; margin: 0.35em 0; color: var(--color-muted); }
 .prose-tw li::before { content: ''; position: absolute; left: -1em; top: 0.65em; width: 5px; height: 5px; border-radius: 999px; background: var(--color-accent); }
 .prose-tw strong { color: var(--color-ink); font-weight: 600; }
-.prose-tw a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
-.prose-tw a:hover { color: #c4b5fd; }
+.prose-tw a { color: #0e7490; text-decoration: underline; text-underline-offset: 2px; }
+.prose-tw a:hover { color: #047857; }
+
+/* ── Front page (newspaper) typography ───────────────────────── */
+/* A classic drop cap on the lead story's opening paragraph. */
+.dropcap::first-letter {
+  font-family: var(--font-masthead);
+  font-weight: 800;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.72;
+  padding: 0.04em 0.10em 0 0;
+  color: var(--color-ink);
+}
+
+/* Justified, hyphenated body for column text — the print feel. */
+.news-body {
+  font-family: var(--font-serif);
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.55;
+}
+
+/* A flowing multi-column block (the wire), like set newspaper copy. */
+.news-cols { column-gap: 2rem; column-rule: 1px solid var(--color-hairline); }
 
 /* Quiet, slate scrollbars */
 .v2-root *::-webkit-scrollbar { width: 10px; height: 10px; }

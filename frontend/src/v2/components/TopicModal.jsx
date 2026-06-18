@@ -124,7 +124,7 @@ export default function TopicModal({ topic, onClose }) {
                 key={t}
                 onClick={() => setTab(t)}
                 className={[
-                  'flex-1 rounded-[9px] px-3 py-2 text-sm transition-colors',
+                  'flex-1 rounded-[9px] px-3 py-2 text-sm transition-colors cursor-pointer',
                   tab === t ? 'bg-surface font-medium text-ink shadow' : 'text-muted hover:text-ink',
                 ].join(' ')}
               >

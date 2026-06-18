@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router-dom'
-import { SectionHeader } from '../components/primitives'
+import { PageMasthead } from '../components/primitives'
 import StackTracker from '../components/StackTracker'
 import DeliveryPanel from '../components/DeliveryPanel'
 
@@ -8,7 +8,11 @@ export default function Settings() {
 
   return (
     <div className="v2-rise flex flex-col gap-8">
-      <SectionHeader eyebrow="Configuration" title="Settings" />
+      <PageMasthead
+        kicker="Section — The Masthead"
+        title="Settings"
+        dek="Set the stack you follow and where the briefing gets delivered."
+      />
       <StackTracker tracked={tracked} onChange={setTracked} />
       <DeliveryPanel />
     </div>

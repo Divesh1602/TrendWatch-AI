@@ -22,7 +22,7 @@ export default function DigestPanel({ fixedPeriod }) {
       <div className="mb-5 flex items-center justify-between gap-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">The briefing</div>
-          <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">
+          <h3 className="mt-1 font-serif text-2xl font-bold tracking-tight text-ink">
             {period === 'daily' ? "Today's" : "This week's"} signal, summarized
           </h3>
         </div>

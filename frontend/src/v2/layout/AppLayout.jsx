@@ -23,13 +23,17 @@ const NAV = [
   { to: '/settings', icon: Settings, label: 'Settings' },
 ]
 
+// The rail sits at 76px and expands to 248px on hover. It's a fixed overlay
+// (z-30) so expanding floats over the page instead of reserving width — the
+// content keeps a constant 76px offset and never reflows. Labels fade in with
+// the width via the named `group/sb` hover.
 function Brand() {
   return (
-    <div className="flex items-center gap-3 px-3">
-      <div className="bg-grad flex size-8 items-center justify-center rounded-[10px] shadow-[0_0_24px_rgba(139,92,246,0.35)]">
+    <div className="flex items-center gap-3 px-2">
+      <div className="bg-grad flex size-8 shrink-0 items-center justify-center rounded-[10px] shadow-[0_0_24px_rgba(6,182,212,0.30)]">
         <Activity className="size-4 text-white" strokeWidth={2.5} />
       </div>
-      <div className="leading-tight">
+      <div className="whitespace-nowrap leading-tight opacity-0 transition-opacity duration-200 group-hover/sb:opacity-100">
         <div className="font-display text-sm font-semibold tracking-tight text-ink">TrendWatch</div>
         <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Intelligence</div>
       </div>
@@ -39,7 +43,7 @@ function Brand() {
 
 function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-hairline bg-canvas/60 px-4 py-6 backdrop-blur-xl lg:flex">
+    <aside className="group/sb fixed inset-y-0 left-0 z-30 hidden w-[76px] flex-col overflow-hidden border-r border-hairline bg-canvas/70 px-4 py-6 backdrop-blur-xl transition-[width,box-shadow,background-color] duration-300 ease-out hover:w-[248px] hover:bg-canvas/95 hover:shadow-[0_24px_60px_rgba(15,23,42,0.12)] lg:flex">
       <Brand />
       <nav className="mt-10 flex flex-col gap-1">
         {NAV.map(({ to, end, icon: Icon, label }) => (
@@ -47,10 +51,11 @@ function Sidebar() {
             key={to}
             to={to}
             end={end}
+            title={label}
             className={({ isActive }) =>
               [
-                'group relative flex items-center gap-3 rounded-control px-3 py-2.5 text-sm transition-colors',
-                isActive ? 'text-ink' : 'text-muted hover:text-ink hover:bg-surface-2/60',
+                'relative flex items-center gap-3 rounded-control px-[14px] py-2.5 text-sm transition-colors',
+                isActive ? 'text-ink' : 'text-muted hover:bg-surface-2/60 hover:text-ink',
               ].join(' ')
             }
           >
@@ -59,14 +64,20 @@ function Sidebar() {
                 {isActive && (
                   <span className="bg-grad absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full" />
                 )}
-                <Icon className="size-[18px]" strokeWidth={isActive ? 2.4 : 2} />
-                <span className={isActive ? 'font-medium' : ''}>{label}</span>
+                <Icon className="size-[18px] shrink-0" strokeWidth={isActive ? 2.4 : 2} />
+                <span
+                  className={`whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/sb:opacity-100 ${
+                    isActive ? 'font-medium' : ''
+                  }`}
+                >
+                  {label}
+                </span>
               </>
             )}
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+      <div className="mt-auto whitespace-nowrap px-[14px] font-mono text-[10px] uppercase tracking-[0.14em] text-faint opacity-0 transition-opacity duration-200 group-hover/sb:opacity-100">
         Measured, not guessed
       </div>
     </aside>
@@ -107,7 +118,7 @@ function Topbar({ health, refreshing, onRefresh, onAsk }) {
         title="Ask TrendWatch (research the live web)"
       >
         <Search className="size-4" />
-        <span className="hidden sm:inline">Ask anything…</span>
+        <span className="hidden sm:inline">Ask anything about trends…</span>
         <kbd className="tnum ml-2 hidden rounded border border-hairline px-1.5 text-[10px] text-faint sm:inline">⌘K</kbd>
       </button>
 
@@ -151,7 +162,7 @@ export default function AppLayout() {
   return (
     <div className="v2-root">
       <Sidebar />
-      <div className="lg:pl-[248px]">
+      <div className="lg:pl-[76px]">
         <Topbar
           health={data.health}
           refreshing={data.refreshing}
@@ -163,7 +174,7 @@ export default function AppLayout() {
             {data.error}
           </div>
         )}
-        <main className="mx-auto w-full max-w-[1200px] px-6 pb-28 pt-10 sm:px-8 lg:pb-16">
+        <main className="mx-auto w-full max-w-[1320px] px-6 pb-28 pt-10 sm:px-8 lg:pb-16">
           <Outlet context={{ ...data, openTopic: openTopicFn }} />
         </main>
       </div>
